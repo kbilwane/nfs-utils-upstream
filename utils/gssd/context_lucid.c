@@ -69,7 +69,7 @@ write_lucid_keyblock(char **p, char *end, gss_krb5_lucid_key_t *key)
 
 static int
 prepare_krb5_rfc1964_buffer(gss_krb5_lucid_context_v1_t *lctx,
-	gss_buffer_desc *buf, int32_t *endtime)
+	gss_buffer_desc *buf, uint32_t *endtime)
 {
 #define FAKESEED_SIZE 16
 	char *p, *end;
@@ -179,7 +179,7 @@ out_err:
  */
 static int
 prepare_krb5_rfc4121_buffer(gss_krb5_lucid_context_v1_t *lctx,
-	gss_buffer_desc *buf, int32_t *endtime)
+	gss_buffer_desc *buf, uint32_t *endtime)
 {
 	char *p, *end;
 	uint32_t v2_flags = 0;
@@ -257,7 +257,7 @@ out_err:
 
 
 int
-serialize_krb5_ctx(gss_ctx_id_t *ctx, gss_buffer_desc *buf, int32_t *endtime)
+serialize_krb5_ctx(gss_ctx_id_t *ctx, gss_buffer_desc *buf, uint32_t *endtime)
 {
 	OM_uint32 maj_stat, min_stat;
 	void *return_ctx = 0;

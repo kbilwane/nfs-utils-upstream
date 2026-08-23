@@ -77,7 +77,7 @@ struct svc_cred {
 static int
 do_svc_downcall(gss_buffer_desc *out_handle, struct svc_cred *cred,
 		gss_OID mech, gss_buffer_desc *context_token,
-		int32_t endtime, char *client_name)
+		uint32_t endtime, char *client_name)
 {
 	char buf[RPC_CHAN_BUF_SIZE], *bp;
 	int i, f, err, blen;
@@ -98,7 +98,7 @@ do_svc_downcall(gss_buffer_desc *out_handle, struct svc_cred *cred,
 	qword_addhex(&bp, &blen, out_handle->value, out_handle->length);
 	/* XXX are types OK for the rest of this? */
 	/* For context cache, use the actual context endtime */
-	qword_addint(&bp, &blen, endtime);
+	qword_adduint(&bp, &blen, endtime);
 	qword_addint(&bp, &blen, cred->cr_uid);
 	qword_addint(&bp, &blen, cred->cr_gid);
 	qword_addint(&bp, &blen, cred->cr_ngroups);
@@ -340,7 +340,7 @@ handle_nullreq(char *cp) {
 	u_int32_t		maj_stat = GSS_S_FAILURE, min_stat = 0;
 	u_int32_t		ignore_min_stat;
 	struct svc_cred		cred;
-	int32_t			ctx_endtime;
+	uint32_t		ctx_endtime;
 	char			*hostbased_name = NULL;
 
 	printerr(1, "handling null request\n");
